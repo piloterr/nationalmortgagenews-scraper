@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://www.nationalmortgagenews.com/opinion/2023-24-dscr-vintages-are-souring-rethink-who-services-them',
+    'query' => 'https://www.nationalmortgagenews.com/news/pennymac-to-settle-pay-to-pay-suit-denies-charging-fees',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/nationalmortgagenews/article?' . $params);

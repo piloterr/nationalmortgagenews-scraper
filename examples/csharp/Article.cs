@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.nationalmortgagenews.com/opinion/2023-24-dscr-vintages-are-souring-rethink-who-services-them");
+    "query=" + Uri.EscapeDataString("https://www.nationalmortgagenews.com/news/pennymac-to-settle-pay-to-pay-suit-denies-charging-fees");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/nationalmortgagenews/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

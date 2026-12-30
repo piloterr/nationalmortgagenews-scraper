@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/nationalmortgagenews/article")
-uri.query = URI.encode_www_form('query' => 'https://www.nationalmortgagenews.com/opinion/2023-24-dscr-vintages-are-souring-rethink-who-services-them')
+uri.query = URI.encode_www_form('query' => 'https://www.nationalmortgagenews.com/news/pennymac-to-settle-pay-to-pay-suit-denies-charging-fees')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

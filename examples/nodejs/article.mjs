@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.nationalmortgagenews.com/opinion/2023-24-dscr-vintages-are-souring-rethink-who-services-them",
+  "query": "https://www.nationalmortgagenews.com/news/pennymac-to-settle-pay-to-pay-suit-denies-charging-fees",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/nationalmortgagenews/article?${params}`, {

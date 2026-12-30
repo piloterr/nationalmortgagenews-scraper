@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="National Mortgage News Scraper API by Piloterr – scrape National Mortgage News data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nationalmortgagenews-scraper"><img src="images/banner.png" alt="National Mortgage News Scraper API by Piloterr – scrape National Mortgage News data as JSON" width="100%"></a>
 </p>
 
 # National Mortgage News Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=nationalmortgagenews-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr National Mortgage News Scraper API** lets you extract public data from National Mortgage News as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **National Mortgage News Article API** — Read one National Mortgage News story: headline, byline, timestamps, and paragraphs.
-- **National Mortgage News Search API** — List National Mortgage News stories from the front page or a keyword.
+- **National Mortgage News Article API** — Get one National Mortgage News story from its URL: headline, summary, author, dates, section and public text.
+- **National Mortgage News Search API** — List headlines from National Mortgage News, a US home loan industry publication, with a title keyword filter.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [National Mortgage News Article API](#national-mortgage-news-article-api) | `/v2/nationalmortgagenews/article` | 100 | Read one National Mortgage News story |
-| [National Mortgage News Search API](#national-mortgage-news-search-api) | `/v2/nationalmortgagenews/search` | 100 | List National Mortgage News stories from the front page or a keyword. |
+| [National Mortgage News Article API](#national-mortgage-news-article-api) | `/v2/nationalmortgagenews/article` | 100 | Get one National Mortgage News story from its URL |
+| [National Mortgage News Search API](#national-mortgage-news-search-api) | `/v2/nationalmortgagenews/search` | 100 | List headlines from National Mortgage News, a US home loan industry publication, with a title keyword filter. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=nationalmortgagenews-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## National Mortgage News Article API
 
-Read one National Mortgage News story: headline, byline, timestamps, and paragraphs.
+Get one National Mortgage News story from its URL: headline, summary, author, dates, section and public text.
 
 `GET | POST https://api.piloterr.com/v2/nationalmortgagenews/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one National Mortgage News story: headline, byline, timestamps, and paragra
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | National Mortgage News article URL. |
+| `query` | string | ✅ | Full URL of a story on nationalmortgagenews.com. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/nationalmortgagenews/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.nationalmortgagenews.com/opinion/2023-24-dscr-vintages-are-souring-rethink-who-services-them",
+        "query": "https://www.nationalmortgagenews.com/news/pennymac-to-settle-pay-to-pay-suit-denies-charging-fees",
     },
     timeout=120,
 )
@@ -84,13 +84,17 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type NationalMortgageNewsArticle = {
   url?: string;
   title?: string;
+  authors?: string[];
+  section?: string;
+  image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.nationalmortgagenews.com/opinion/2023-24-dscr-vintages-are-souring-rethink-who-services-them",
+  "query": "https://www.nationalmortgagenews.com/news/pennymac-to-settle-pay-to-pay-suit-denies-charging-fees",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/nationalmortgagenews/article?${params}`, {
@@ -111,7 +115,7 @@ POST https://api.piloterr.com/v2/nationalmortgagenews/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.nationalmortgagenews.com/opinion/2023-24-dscr-vintages-are-souring-rethink-who-services-them"}
+{"query": "https://www.nationalmortgagenews.com/news/pennymac-to-settle-pay-to-pay-suit-denies-charging-fees"}
 ```
 </details>
 
@@ -121,14 +125,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.nationalmortgagenews.com/opinion/2023-24-dscr-vintages-are-souring-rethink-who-services-them",
-  "title": "2023-24 DSCR vintages are souring: rethink who services them",
-  "paragraphs": [
-    "Overview bullets generated by AI with editorial review.",
-    "Bill Bymel is a veteran real estate investor, advisor and CEO of First Lien Capital, a privately owned investment platform he founded in …"
+  "url": "https://www.nationalmortgagenews.com/news/pennymac-to-settle-pay-to-pay-suit-denies-charging-fees",
+  "title": "Pennymac to settle pay-to-pay suit, denies charging fees",
+  "authors": [
+    "example"
   ],
-  "description": "Residential servicers run DSCR defaults on consumer checklists that don’t apply. Move them to commercial-style special servicers at 30 da…",
-  "published_at": "2026-11-17T17:19:06+00:00"
+  "section": "Servicing",
+  "image_url": "https://www.nationalmortgagenews.com/wp-content/uploads/sites/9/2021/10/scales-of-justice-100219-adobe.jpeg",
+  "paragraphs": [
+    "Pennymac filed to settle a proposed class action lawsuit from a consumer who accused the mortgage giant of making millions of dollars in …"
+  ],
+  "updated_at": "2026-12-24T17:46:26+00:00",
+  "description": "The company, which did not announce the terms of its preliminary deal, claimed it hasn’t charged fees for certain mortgage payment transa…",
+  "published_at": "2026-12-24T17:46:22+00:00"
 }
 ```
 
@@ -136,15 +145,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | Address of the story. |
+| `title` | string | Headline of the story. |
+| `authors` | string[] | Names in the byline. |
+| `section` | string | Section of the publication the story belongs to. |
+| `image_url` | string | Address of the story's main image. |
+| `paragraphs` | string[] | Text blocks of the public page, in page order. Subscriber text is not included; an author note, a reprint notice and teasers of other stories can appear. |
+| `updated_at` | string | Last update date and time, ISO 8601. |
+| `description` | string | Short summary published by the site. |
+| `published_at` | string | Publication date and time, ISO 8601. |
 
 ## National Mortgage News Search API
 
-List National Mortgage News stories from the front page or a keyword.
+List headlines from National Mortgage News, a US home loan industry publication, with a title keyword filter.
 
 `GET | POST https://api.piloterr.com/v2/nationalmortgagenews/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -152,8 +165,8 @@ List National Mortgage News stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a National Mortgage News URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Word that the headlines on the home page must contain, or a full nationalmortgagenews.com page URL. Leave empty for the home page. |
+| `page` | number | — | Result page, starting at 1, with up to 20 stories each. |
 
 ### Python example
 
@@ -166,7 +179,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/nationalmortgagenews/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.nationalmortgagenews.com",
+        "query": "lenders",
     },
     timeout=120,
 )
@@ -194,7 +207,7 @@ type NationalMortgageNewsSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.nationalmortgagenews.com",
+  "query": "lenders",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/nationalmortgagenews/search?${params}`, {
@@ -215,7 +228,7 @@ POST https://api.piloterr.com/v2/nationalmortgagenews/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.nationalmortgagenews.com"}
+{"query": "lenders"}
 ```
 </details>
 
@@ -228,7 +241,11 @@ Example response from the API reference, abridged — real values depend on the 
   "results": [
     {
       "url": "https://www.nationalmortgagenews.com/opinion/2023-24-dscr-vintages-are-souring-rethink-who-services-them",
-      "title": "2023-24 DSCR vintages are souring: rethink who services them"
+      "title": "Loan Think 2023-24 DSCR vintages are souring: rethink who services them"
+    },
+    {
+      "url": "https://www.nationalmortgagenews.com/news/the-most-productive-mortgage-branches-in-the-west",
+      "title": "The most productive mortgage branches in the West"
     }
   ],
   "pagination": {
@@ -236,7 +253,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 20,
     "total_pages": 2,
-    "total_results": 34
+    "total_results": 38
   }
 }
 ```
@@ -245,10 +262,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories found on the page, each with its title and url. A title can start with the column name, such as Loan Think. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (stories returned on this page), total_results, total_pages and next (null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -282,7 +299,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — National Mortgage News plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — National Mortgage News plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=nationalmortgagenews-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -298,11 +315,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/nationalmortgagenews/article` **100**, `/v2/nationalmortgagenews/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/nationalmortgagenews/article` **100**, `/v2/nationalmortgagenews/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=nationalmortgagenews-scraper) for plans.
 
 ### What data does the National Mortgage News API return?
 
-Each endpoint returns structured JSON: **National Mortgage News Article** — `url`, `title`, `paragraphs`, `description`, `published_at`; **National Mortgage News Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
+Each endpoint returns structured JSON: **National Mortgage News Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **National Mortgage News Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate National Mortgage News results?
 
@@ -341,20 +358,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=nationalmortgagenews-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=nationalmortgagenews-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nationalmortgagenews-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nationalmortgagenews-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>National Mortgage News is a trademark of its respective owner. This repository is not affiliated with or endorsed by National Mortgage News. Examples are released under the MIT license.</sub>
